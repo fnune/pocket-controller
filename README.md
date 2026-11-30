@@ -57,7 +57,7 @@ Open settings with MENU + START, or with A while no computer is connected:
 
 ## Install
 
-- NextUI: install Pocket Controller from the [NextUI Pak Store](https://github.com/LoveRetro/nextui-pak-store). It is experimental for now, so turn on Experimental Paks in the store's settings first, and look for it under Experimental. The setting lasts only until the store closes. To install it by hand, download `Pocket.Controller.pak.zip` from the [latest release](https://github.com/fnune/pocket-controller/releases/latest) and extract it into `Tools/<platform>/Pocket Controller.pak/` on the SD card, such as `Tools/tg5040/Pocket Controller.pak/` for the Brick.
+- NextUI: install Pocket Controller from the [NextUI Pak Store](https://github.com/LoveRetro/nextui-pak-store), under Miscellaneous Tools. To install it by hand, download `Pocket.Controller.pak.zip` from the [latest release](https://github.com/fnune/pocket-controller/releases/latest) and extract it into `Tools/<platform>/Pocket Controller.pak/` on the SD card, such as `Tools/tg5040/Pocket Controller.pak/` for the Brick.
 - Stock TrimUI firmware: download `PocketController-trimui-stock.zip` from the [latest release](https://github.com/fnune/pocket-controller/releases/latest) and extract it at the root of the SD card. It holds `Apps/PocketController`.
 
 While it runs, the handheld's ADB gadget is set aside and restored exactly when pocket-controller quits. If pocket-controller crashes, the next start restores it, and so does a reboot.
