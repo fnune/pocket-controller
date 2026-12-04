@@ -122,11 +122,16 @@ release-create version:
     git-cliff --tag "v{{ version }}" --unreleased --prepend CHANGELOG.md
     awk 'prev != "" && /^## \[/ {print ""} {print; prev = $0}' CHANGELOG.md > CHANGELOG.md.tmp
     mv CHANGELOG.md.tmp CHANGELOG.md
+    just pak-changelog
     jj commit -m "chore(release): release v{{ version }}"
     jj bookmark set main -r @-
     jj git push --bookmark main
     git tag "v{{ version }}" "$(jj log --no-graph -r main -T commit_id)"
     git push origin "v{{ version }}"
+
+pak-changelog:
+    jq --indent 2 --rawfile log CHANGELOG.md '.changelog = ($log | ltrimstr("## [") | split("\n## [") | map(index("\n") as $eol | {key: "v\(.[:index("]")])", value: (.[$eol:] | gsub("^\\s+|\\s+$"; ""))}) | from_entries)' pak.json > pak.json.tmp
+    mv pak.json.tmp pak.json
 
 release-delete version:
     gh release delete "v{{ version }}" --repo fnune/pocket-controller --yes || true
